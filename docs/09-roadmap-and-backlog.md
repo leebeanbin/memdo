@@ -4,7 +4,7 @@
 > 선행 결정: [결정 기록](./10-decisions-and-open-questions.md)
 > 각 버전 완료 증거: [요구사항 추적표](./12-requirements-traceability.md), [테스트 계획](./08-test-and-release-plan.md)
 > Experience Track(별도 번호 체계): [Experience 로드맵](./33-experience-roadmap.md)
-> 엔지니어링 측 pre-v0.9 이력(Epic C-J 구현 순서): [memdo-backend/docs/roadmap.md](../../memdo-backend/docs/roadmap.md)
+> 엔지니어링 측 pre-v0.9 이력(Epic C-J 구현 순서): [memdo-backend/docs/roadmap.md](https://github.com/leebeanbin/memdo-backend/blob/main/docs/roadmap.md)
 
 > **개정(2026-08-24)**: Phase 0~5 기준 로드맵을 버전 기반(v0.9~v2.0) 로드맵으로 재구성했다. 기존
 > Phase 0~5 내용은 실제로 있었던 이력이므로 삭제하지 않고 [이전 이력](#이전-이력-pre-v09) 절로

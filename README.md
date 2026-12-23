@@ -23,7 +23,7 @@ AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 �
 - **AI**: 온디바이스 Apple FoundationModels + 사용자 BYOK OpenRouter(클라우드, streaming)
 - **위젯/Live Activity**: WidgetKit, ActivityKit (Dynamic Island)
 - **오프라인**: 로컬 outbox 큐 + 재연결 시 자동 재전송
-- **백엔드 저장소**: [`../memdo-backend`](../memdo-backend) (Supabase Edge Functions, 별도 독립
+- **백엔드 저장소**: [`memdo-backend`](https://github.com/leebeanbin/memdo-backend) (Supabase Edge Functions, 별도 독립
   git 저장소)
 
 ## 현재 상태
@@ -31,7 +31,7 @@ AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 �
 2026-08-17 시점에 계획된 개발 범위(B0~B11)를 한 번 마쳤고, 이후 세 차례 재개됐다 — Agent 견고성·평가
 체계(2026-08-21~09-01, 47 PR), Google Calendar 양방향 동기화(2026-09-02), 보안/신뢰성 리뷰 + 배포
 인프라 복구(2026-09-07~09). 재개 이력의 자세한 내용은
-[`../memdo-backend/README.md`](../memdo-backend/README.md)의 "현재 상태"를 따른다. 아래는
+[`memdo-backend/README.md`](https://github.com/leebeanbin/memdo-backend/blob/main/README.md)의 "현재 상태"를 따른다. 아래는
 2026-08-17 시점 기준 범위다.
 
 - UI/UX 디자인 기준선: 확정
@@ -45,7 +45,7 @@ AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 �
 - **Google Calendar 연동**: 양방향 동기화(연결·해제·재인증, 앱에서 만든 일정이 Google에도 반영,
   Google 쪽 변경은 실시간 webhook으로 pull), Today/캘린더 통합 타임라인에 출처 배지로 표시 —
   2026-09-02에 읽기 전용 mirror에서 확장됨, 자세한 내용은
-  [`../memdo-backend/docs/roadmap.md`](../memdo-backend/docs/roadmap.md)의 B8
+  [`memdo-backend/docs/roadmap.md`](https://github.com/leebeanbin/memdo-backend/blob/main/docs/roadmap.md)의 B8
 - **운동 기록**: Supabase 백엔드(workout_logs + Edge Function) 배포 완료, HealthKit 자동 가져오기, 새 일정 시트 분류에 통합
 - **Dynamic Island Live Activity**: 일정 시작 전(카운트다운) → 진행 중(종료까지) → 완료(체크) 3단계 표시, 운동 전용 Live Activity 별도 지원
 - **사용자 정의 카테고리**: 이름·이모지·색상으로 나만의 일정 분류 추가, 서버 동기화
@@ -61,7 +61,7 @@ AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 �
   fallback 모델(스코프만 확정), 운영 dashboard·자동 백업
 
 원래 설계와 실제 구현이 갈라진 지점은 [`docs/10-decisions-and-open-questions.md`](docs/10-decisions-and-open-questions.md)의
-ADR-073~075와, [`../memdo-backend/docs/roadmap.md`](../memdo-backend/docs/roadmap.md)의
+ADR-073~075와, [`memdo-backend/docs/roadmap.md`](https://github.com/leebeanbin/memdo-backend/blob/main/docs/roadmap.md)의
 "원래 설계와 실제 구현이 달라진 부분"을 따른다.
 
 ## 먼저 읽기
