@@ -143,7 +143,8 @@
   }
   .stat { padding: 1.4rem 1.1rem; background: var(--surface); }
   .stat .n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.5rem; color: var(--accent-strong); font-weight: 600; }
-  .stat .l { margin-top: 0.25rem; font-size: 0.78rem; color: var(--muted); }
+  .stat-note { margin: 0; padding-block: 0.6rem 0; padding-left: max(1.1rem, env(safe-area-inset-left, 0px)); padding-right: max(1.1rem, env(safe-area-inset-right, 0px)); font-size: 0.72rem; color: var(--muted); }
+.stat .l { margin-top: 0.25rem; font-size: 0.78rem; color: var(--muted); }
 
   /* ---------- table of contents ---------- */
   .skip-link {
@@ -437,13 +438,14 @@
 </div>
 
 <div class="stat-strip">
-  <div class="stat"><div class="n" data-value="19" data-decimals="0">19</div><div class="l">Edge Functions</div></div>
-  <div class="stat"><div class="n" data-value="14" data-decimals="0">14</div><div class="l">RLS 적용 테이블</div></div>
-  <div class="stat"><div class="n" data-value="75" data-decimals="0">75</div><div class="l">설계 결정 기록 (ADR)</div></div>
-  <div class="stat"><div class="n" data-value="191" data-decimals="0">191</div><div class="l">전체 커밋</div></div>
-  <div class="stat"><div class="n" data-value="15.5" data-decimals="1" data-suffix="k">15.5k</div><div class="l">Swift LOC</div></div>
-  <div class="stat"><div class="n" data-value="4.3" data-decimals="1" data-suffix="k">4.3k</div><div class="l">Edge Function TS LOC</div></div>
+  <div class="stat"><div class="n" data-value="28" data-decimals="0">28</div><div class="l">Edge Functions</div></div>
+  <div class="stat"><div class="n" data-value="19" data-decimals="0">19</div><div class="l">RLS 적용 테이블</div></div>
+  <div class="stat"><div class="n" data-value="77" data-decimals="0">77</div><div class="l">설계 결정 기록 (ADR)</div></div>
+  <div class="stat"><div class="n" data-value="500" data-decimals="0">500</div><div class="l">전체 커밋 (앱+백엔드)</div></div>
+  <div class="stat"><div class="n" data-value="24.3" data-decimals="1" data-suffix="k">24.3k</div><div class="l">Swift LOC</div></div>
+  <div class="stat"><div class="n" data-value="11.6" data-decimals="1" data-suffix="k">11.6k</div><div class="l">Edge Function TS LOC</div></div>
 </div>
+<p class="stat-note">2026-12-23 기준 · 커밋은 memdo + memdo-backend 합계 · LOC는 테스트 코드 제외</p>
 </header>
 
 <nav class="toc wrap" aria-label="목차" style="margin-top: 1.4rem;">
@@ -513,7 +515,7 @@
       <ul>
         <li><b>Supabase</b><span class="why">Postgres + Auth + Edge Functions + Vault + Cron을 한 플랫폼에서, 50명 규모 파일럿에 과설계 없이</span></li>
         <li><b>PostgreSQL + RLS</b><span class="why">사용자 격리를 애플리케이션 코드가 아니라 DB 정책으로 강제</span></li>
-        <li><b>Deno / TypeScript</b><span class="why">Edge Function 19개, npm 의존성 그대로 사용</span></li>
+        <li><b>Deno / TypeScript</b><span class="why">Edge Function 28개, npm 의존성 그대로 사용</span></li>
         <li><b>SQL migration</b><span class="why">ORM 없이 스키마 원본을 SQL로 유지, RLS·cron·view 이중 관리 방지</span></li>
         <li><b>GitHub Actions</b><span class="why">typecheck+test 통과 후에만 migration push·함수 배포</span></li>
       </ul>
@@ -530,7 +532,7 @@
     <div class="stack-card reveal">
       <h3><span class="dot"></span>외부 연동</h3>
       <ul>
-        <li><b>Google Calendar API</b><span class="why">읽기 전용 미러, 로그인과 분리된 별도 동의, refresh token은 Vault</span></li>
+        <li><b>Google Calendar API</b><span class="why">Google 일정은 읽기 전용 미러, 할 일은 Google로 push, 로그인과 분리된 별도 동의, refresh token은 Vault</span></li>
         <li><b>Slack Incoming Webhook</b><span class="why">OAuth 앱 심사 없이 사용자가 직접 발급한 URL로 즉시 연결</span></li>
         <li><b>Google / GitHub 로그인</b><span class="why">Supabase Auth OAuth, 실기기 로그인·세션 복원 검증 완료</span></li>
       </ul>
@@ -544,7 +546,7 @@
   <div class="section-head reveal" id="s-arch-ko">
     <span class="eyebrow">아키텍처</span>
     <h2>세 계층, 그리고 백엔드를 거치지 않는 두 경로</h2>
-    <p>iOS 클라이언트, Supabase 위의 19개 Edge Function, 그리고 Postgres·외부 서비스로 이어지는 구조입니다.
+    <p>iOS 클라이언트, Supabase 위의 28개 Edge Function, 그리고 Postgres·외부 서비스로 이어지는 구조입니다.
     Agent 온디바이스 추론과 Slack 알림은 의도적으로 백엔드를 우회합니다.</p>
   </div>
 
@@ -559,13 +561,14 @@
 
     <div class="flow"><span class="rule"></span>HTTPS + Bearer Token (Supabase Auth)<span class="rule"></span></div>
 
-    <div class="tier-label">02 · Supabase Edge Functions (Deno/TypeScript, 19개)</div>
+    <div class="tier-label">02 · Supabase Edge Functions (Deno/TypeScript, 28개)</div>
     <div class="tier">
       <div class="node"><b>todos · days · sync · rules</b><span>CRUD, 원자적 재예약, 증분 cursor</span></div>
       <div class="node"><b>search · reviews · summaries</b><span>pg_trgm 검색, 하루 리뷰, 기간 요약</span></div>
       <div class="node"><b>categories · workout-logs</b><span>사용자 정의 분류, 운동 기록</span></div>
-      <div class="node"><b>google-calendar-*</b><span>OAuth, 상태, 증분 sync (5개 함수)</span></div>
-      <div class="node accent"><b>agent-key · agent-cloud-chat</b><span>BYOK vault, SSE streaming, rate limit</span></div>
+      <div class="node"><b>google-calendar-*</b><span>OAuth, 증분 sync, 할 일 push, webhook·채널 갱신 (9개 함수)</span></div>
+      <div class="node accent"><b>agent-key · agent-cloud-chat · agent-models · agent-usage</b><span>BYOK vault, SSE streaming, rate limit, 모델 목록·사용량</span></div>
+      <div class="node"><b>account · preferences · calendars · apple-auth-token-exchange</b><span>계정 삭제, 설정, 캘린더 목록, Apple 로그인 토큰 교환</span></div>
     </div>
 
     <div class="flow"><span class="rule"></span>SQL · RLS · Vault RPC<span class="rule"></span></div>
@@ -574,7 +577,7 @@
     <div class="tier">
       <div class="node"><b>PostgreSQL</b><span>owner RLS, optimistic version, pg_cron</span></div>
       <div class="node"><b>Supabase Vault</b><span>refresh token · API 키, service-role 전용</span></div>
-      <div class="node ext"><b>Google Calendar API</b><span>읽기 전용 미러, 외부</span></div>
+      <div class="node ext"><b>Google Calendar API</b><span>일정 미러 + 할 일 push, 외부</span></div>
       <div class="node ext"><b>OpenRouter</b><span>사용자 BYOK 키로 호출, 외부</span></div>
     </div>
 
@@ -597,7 +600,7 @@
   <div class="section-head reveal" id="s-data-ko">
     <span class="eyebrow">데이터 모델</span>
     <h2>실제 스키마에 남아있는 결정들</h2>
-    <p>14개 테이블 중 핵심 관계만 추렸습니다. 외래키 하나하나가 위 ADR의 결과입니다 — 설계 문서가 아니라
+    <p>19개 테이블 중 핵심 관계만 추렸습니다. 외래키 하나하나가 위 ADR의 결과입니다 — 설계 문서가 아니라
     실제 migration에서 그대로 가져왔습니다.</p>
   </div>
 
@@ -814,7 +817,7 @@
 <div class="wrap">
   <div class="section-head reveal" id="s-adr-ko">
     <span class="eyebrow">설계 결정</span>
-    <h2>75개 ADR 중 7개</h2>
+    <h2>77개 ADR 중 7개</h2>
     <p>모든 비자명한 선택을 Architecture Decision Record로 남겼습니다. 이유를 남기면, 나중에
     "왜 이렇게 했더라"를 다시 겪지 않습니다.</p>
   </div>
@@ -925,7 +928,7 @@
     <div class="pipeline">
       <div class="pipeline-step"><div class="dot"></div><div class="label">커밋</div><div class="sub">feat/fix/chore/docs</div></div>
       <div class="pipeline-step"><div class="dot"></div><div class="label">push</div><div class="sub">main 또는 PR</div></div>
-      <div class="pipeline-step"><div class="dot"></div><div class="label">CI</div><div class="sub">typecheck + 44 test, TZ 교차</div></div>
+      <div class="pipeline-step"><div class="dot"></div><div class="label">CI</div><div class="sub">typecheck + 448 test, TZ 교차</div></div>
       <div class="pipeline-step"><div class="dot"></div><div class="label">배포</div><div class="sub">migration + 함수</div></div>
     </div>
     <div class="pipeline-note">초기엔 <code>feat/*</code> 브랜치로 작업해 PR 리뷰 후 병합했습니다(#1~#5). CI 게이트가 안전망이 된 뒤로는 작은 변경을 <code>main</code>에 직접 커밋합니다 — 이 게이트가 실제로 CI 전용 실패(트러블슈팅 01)를 잡아냈습니다.</div>
@@ -946,7 +949,7 @@
       <div class="status-chips">
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>일정 CRUD·재예약·반복·검색</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>오프라인 Outbox·증분 동기화</span>
-        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar 읽기 전용 미러</span>
+        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar 미러 + 할 일 push</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>온디바이스+클라우드 BYOK Agent</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google·GitHub 로그인</span>
       </div>
@@ -1038,13 +1041,14 @@
 </div>
 
 <div class="stat-strip">
-  <div class="stat"><div class="n" data-value="19" data-decimals="0">19</div><div class="l">Edge Functions</div></div>
-  <div class="stat"><div class="n" data-value="14" data-decimals="0">14</div><div class="l">Tables with RLS</div></div>
-  <div class="stat"><div class="n" data-value="75" data-decimals="0">75</div><div class="l">Decision records (ADR)</div></div>
-  <div class="stat"><div class="n" data-value="191" data-decimals="0">191</div><div class="l">Total commits</div></div>
-  <div class="stat"><div class="n" data-value="15.5" data-decimals="1" data-suffix="k">15.5k</div><div class="l">Swift LOC</div></div>
-  <div class="stat"><div class="n" data-value="4.3" data-decimals="1" data-suffix="k">4.3k</div><div class="l">Edge Function TS LOC</div></div>
+  <div class="stat"><div class="n" data-value="28" data-decimals="0">28</div><div class="l">Edge Functions</div></div>
+  <div class="stat"><div class="n" data-value="19" data-decimals="0">19</div><div class="l">Tables with RLS</div></div>
+  <div class="stat"><div class="n" data-value="77" data-decimals="0">77</div><div class="l">Decision records (ADR)</div></div>
+  <div class="stat"><div class="n" data-value="500" data-decimals="0">500</div><div class="l">Commits (app + backend)</div></div>
+  <div class="stat"><div class="n" data-value="24.3" data-decimals="1" data-suffix="k">24.3k</div><div class="l">Swift LOC</div></div>
+  <div class="stat"><div class="n" data-value="11.6" data-decimals="1" data-suffix="k">11.6k</div><div class="l">Edge Function TS LOC</div></div>
 </div>
+<p class="stat-note">As of 2026-12-23 · commits across memdo + memdo-backend · LOC excludes test code</p>
 </header>
 
 <nav class="toc wrap" aria-label="Table of contents" style="margin-top: 1.4rem;">
@@ -1116,7 +1120,7 @@
       <ul>
         <li><b>Supabase</b><span class="why">Postgres + Auth + Edge Functions + Vault + Cron on one platform, sized for a 50-person pilot without over-engineering</span></li>
         <li><b>PostgreSQL + RLS</b><span class="why">User isolation enforced by DB policy, not application code</span></li>
-        <li><b>Deno / TypeScript</b><span class="why">19 Edge Functions, npm dependencies used as-is</span></li>
+        <li><b>Deno / TypeScript</b><span class="why">28 Edge Functions, npm dependencies used as-is</span></li>
         <li><b>SQL migrations</b><span class="why">No ORM — SQL stays the source of truth, so RLS/cron/views are never maintained twice</span></li>
         <li><b>GitHub Actions</b><span class="why">Migration push and function deploy only run after typecheck + contract tests pass</span></li>
       </ul>
@@ -1133,7 +1137,7 @@
     <div class="stack-card reveal">
       <h3><span class="dot"></span>Integrations</h3>
       <ul>
-        <li><b>Google Calendar API</b><span class="why">Read-only mirror, consent kept separate from login, refresh token in Vault</span></li>
+        <li><b>Google Calendar API</b><span class="why">Google events mirrored read-only, todos pushed to Google, consent kept separate from login, refresh token in Vault</span></li>
         <li><b>Slack Incoming Webhook</b><span class="why">Instant connection via a user-issued URL — no OAuth app review needed</span></li>
         <li><b>Google / GitHub sign-in</b><span class="why">Supabase Auth OAuth, verified on real devices with session restore</span></li>
       </ul>
@@ -1147,7 +1151,7 @@
   <div class="section-head reveal" id="s-arch-en">
     <span class="eyebrow">Architecture</span>
     <h2>Three tiers, and two paths that skip the backend</h2>
-    <p>The iOS client, 19 Supabase Edge Functions, and Postgres plus external services form the
+    <p>The iOS client, 28 Supabase Edge Functions, and Postgres plus external services form the
     core path. On-device agent inference and Slack notifications deliberately bypass the backend.</p>
   </div>
 
@@ -1162,13 +1166,14 @@
 
     <div class="flow"><span class="rule"></span>HTTPS + Bearer token (Supabase Auth)<span class="rule"></span></div>
 
-    <div class="tier-label">02 · Supabase Edge Functions (Deno/TypeScript, 19)</div>
+    <div class="tier-label">02 · Supabase Edge Functions (Deno/TypeScript, 28)</div>
     <div class="tier">
       <div class="node"><b>todos · days · sync · rules</b><span>CRUD, atomic reschedule, incremental cursor</span></div>
       <div class="node"><b>search · reviews · summaries</b><span>pg_trgm search, daily review, period summaries</span></div>
       <div class="node"><b>categories · workout-logs</b><span>Custom categories, workout logging</span></div>
-      <div class="node"><b>google-calendar-*</b><span>OAuth, status, incremental sync (5 functions)</span></div>
-      <div class="node accent"><b>agent-key · agent-cloud-chat</b><span>BYOK vault, SSE streaming, rate limiting</span></div>
+      <div class="node"><b>google-calendar-*</b><span>OAuth, incremental sync, todo push, webhook &amp; channel renewal (9 functions)</span></div>
+      <div class="node accent"><b>agent-key · agent-cloud-chat · agent-models · agent-usage</b><span>BYOK vault, SSE streaming, rate limiting, model catalog &amp; usage</span></div>
+      <div class="node"><b>account · preferences · calendars · apple-auth-token-exchange</b><span>Account deletion, preferences, calendar list, Apple sign-in token exchange</span></div>
     </div>
 
     <div class="flow"><span class="rule"></span>SQL · RLS · Vault RPC<span class="rule"></span></div>
@@ -1177,7 +1182,7 @@
     <div class="tier">
       <div class="node"><b>PostgreSQL</b><span>Owner RLS, optimistic version, pg_cron</span></div>
       <div class="node"><b>Supabase Vault</b><span>Refresh tokens · API keys, service-role only</span></div>
-      <div class="node ext"><b>Google Calendar API</b><span>Read-only mirror, external</span></div>
+      <div class="node ext"><b>Google Calendar API</b><span>Event mirror + todo push, external</span></div>
       <div class="node ext"><b>OpenRouter</b><span>Called with the user's BYOK key, external</span></div>
     </div>
 
@@ -1200,7 +1205,7 @@
   <div class="section-head reveal" id="s-data-en">
     <span class="eyebrow">Data model</span>
     <h2>Decisions still visible in the live schema</h2>
-    <p>Of 14 tables, here are the relationships that matter. Every foreign key below is the result
+    <p>Of 19 tables, here are the relationships that matter. Every foreign key below is the result
     of an ADR above — pulled straight from the migrations, not a design doc.</p>
   </div>
 
@@ -1412,7 +1417,7 @@
 <div class="wrap">
   <div class="section-head reveal" id="s-adr-en">
     <span class="eyebrow">Design decisions</span>
-    <h2>7 of 75 ADRs</h2>
+    <h2>7 of 77 ADRs</h2>
     <p>Every non-obvious choice was recorded as an Architecture Decision Record. Writing the reason
     down once means never re-litigating "why did we do it this way" later.</p>
   </div>
@@ -1531,7 +1536,7 @@
     <div class="pipeline">
       <div class="pipeline-step"><div class="dot"></div><div class="label">Commit</div><div class="sub">feat/fix/chore/docs</div></div>
       <div class="pipeline-step"><div class="dot"></div><div class="label">Push</div><div class="sub">main or PR</div></div>
-      <div class="pipeline-step"><div class="dot"></div><div class="label">CI</div><div class="sub">typecheck + 44 tests, TZ cross-check</div></div>
+      <div class="pipeline-step"><div class="dot"></div><div class="label">CI</div><div class="sub">typecheck + 448 tests, TZ cross-check</div></div>
       <div class="pipeline-step"><div class="dot"></div><div class="label">Deploy</div><div class="sub">migration + functions</div></div>
     </div>
     <div class="pipeline-note">Early work used <code>feat/*</code> branches merged after PR review (#1–#5). Once the CI gate became a reliable safety net, small changes moved to direct commits on <code>main</code> — this gate actually caught a CI-only failure (Troubleshooting 01).</div>
@@ -1553,7 +1558,7 @@
       <div class="status-chips">
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Schedule CRUD · reschedule · recurrence · search</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Offline outbox · incremental sync</span>
-        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar read-only mirror</span>
+        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar mirror + todo push</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>On-device + cloud BYOK agent</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google · GitHub sign-in</span>
       </div>
