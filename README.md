@@ -8,6 +8,11 @@ AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 �
 
 ## 화면
 
+<p align="center"><img src="docs/media/app-tour.gif" width="300" alt="Memdo 실제 앱 화면: 오늘, 새 일정, 일정 상세, 캘린더, Agent, 설정"></p>
+<p align="center"><sub>실제 앱 화면 (iOS 시뮬레이터 캡처): 오늘 → 새 일정 → 일정 상세 → 캘린더 → Agent → 설정</sub></p>
+
+아래 표는 디자인 시안입니다.
+
 |                                        |                                          |                                       |
 | -------------------------------------- | ---------------------------------------- | ------------------------------------- |
 | ![Today](design/previews/01-today.png) | ![Calendar](design/previews/03-calendar.png) | ![Assistant](design/previews/05-assistant.png) |
