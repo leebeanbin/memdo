@@ -2,6 +2,10 @@
 
 AI 일정 제안, 개인 캘린더, 하루 요약, 홈·잠금화면 위젯을 결합한 iOS 앱입니다.
 
+[![iOS CI](https://github.com/leebeanbin/memdo/actions/workflows/ci.yml/badge.svg)](https://github.com/leebeanbin/memdo/actions/workflows/ci.yml)
+
+**포트폴리오 페이지**: https://leebeanbin.github.io/memdo/ — 왜 캘린더 안의 Agent인가, 아키텍처, 트러블슈팅, 설계 결정을 한 장으로 정리했습니다.
+
 ## 화면
 
 |                                        |                                          |                                       |
