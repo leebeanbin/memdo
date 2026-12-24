@@ -532,7 +532,7 @@
     <div class="stack-card reveal">
       <h3><span class="dot"></span>외부 연동</h3>
       <ul>
-        <li><b>Google Calendar API</b><span class="why">읽기 전용 미러, 로그인과 분리된 별도 동의, refresh token은 Vault</span></li>
+        <li><b>Google Calendar API</b><span class="why">Google 일정은 읽기 전용 미러, 할 일은 Google로 push, 로그인과 분리된 별도 동의, refresh token은 Vault</span></li>
         <li><b>Slack Incoming Webhook</b><span class="why">OAuth 앱 심사 없이 사용자가 직접 발급한 URL로 즉시 연결</span></li>
         <li><b>Google / GitHub 로그인</b><span class="why">Supabase Auth OAuth, 실기기 로그인·세션 복원 검증 완료</span></li>
       </ul>
@@ -566,8 +566,9 @@
       <div class="node"><b>todos · days · sync · rules</b><span>CRUD, 원자적 재예약, 증분 cursor</span></div>
       <div class="node"><b>search · reviews · summaries</b><span>pg_trgm 검색, 하루 리뷰, 기간 요약</span></div>
       <div class="node"><b>categories · workout-logs</b><span>사용자 정의 분류, 운동 기록</span></div>
-      <div class="node"><b>google-calendar-*</b><span>OAuth, 상태, 증분 sync (5개 함수)</span></div>
-      <div class="node accent"><b>agent-key · agent-cloud-chat</b><span>BYOK vault, SSE streaming, rate limit</span></div>
+      <div class="node"><b>google-calendar-*</b><span>OAuth, 증분 sync, 할 일 push, webhook·채널 갱신 (9개 함수)</span></div>
+      <div class="node accent"><b>agent-key · agent-cloud-chat · agent-models · agent-usage</b><span>BYOK vault, SSE streaming, rate limit, 모델 목록·사용량</span></div>
+      <div class="node"><b>account · preferences · calendars · apple-auth-token-exchange</b><span>계정 삭제, 설정, 캘린더 목록, Apple 로그인 토큰 교환</span></div>
     </div>
 
     <div class="flow"><span class="rule"></span>SQL · RLS · Vault RPC<span class="rule"></span></div>
@@ -576,7 +577,7 @@
     <div class="tier">
       <div class="node"><b>PostgreSQL</b><span>owner RLS, optimistic version, pg_cron</span></div>
       <div class="node"><b>Supabase Vault</b><span>refresh token · API 키, service-role 전용</span></div>
-      <div class="node ext"><b>Google Calendar API</b><span>읽기 전용 미러, 외부</span></div>
+      <div class="node ext"><b>Google Calendar API</b><span>일정 미러 + 할 일 push, 외부</span></div>
       <div class="node ext"><b>OpenRouter</b><span>사용자 BYOK 키로 호출, 외부</span></div>
     </div>
 
@@ -948,7 +949,7 @@
       <div class="status-chips">
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>일정 CRUD·재예약·반복·검색</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>오프라인 Outbox·증분 동기화</span>
-        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar 읽기 전용 미러</span>
+        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar 미러 + 할 일 push</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>온디바이스+클라우드 BYOK Agent</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google·GitHub 로그인</span>
       </div>
@@ -1136,7 +1137,7 @@
     <div class="stack-card reveal">
       <h3><span class="dot"></span>Integrations</h3>
       <ul>
-        <li><b>Google Calendar API</b><span class="why">Read-only mirror, consent kept separate from login, refresh token in Vault</span></li>
+        <li><b>Google Calendar API</b><span class="why">Google events mirrored read-only, todos pushed to Google, consent kept separate from login, refresh token in Vault</span></li>
         <li><b>Slack Incoming Webhook</b><span class="why">Instant connection via a user-issued URL — no OAuth app review needed</span></li>
         <li><b>Google / GitHub sign-in</b><span class="why">Supabase Auth OAuth, verified on real devices with session restore</span></li>
       </ul>
@@ -1170,8 +1171,9 @@
       <div class="node"><b>todos · days · sync · rules</b><span>CRUD, atomic reschedule, incremental cursor</span></div>
       <div class="node"><b>search · reviews · summaries</b><span>pg_trgm search, daily review, period summaries</span></div>
       <div class="node"><b>categories · workout-logs</b><span>Custom categories, workout logging</span></div>
-      <div class="node"><b>google-calendar-*</b><span>OAuth, status, incremental sync (5 functions)</span></div>
-      <div class="node accent"><b>agent-key · agent-cloud-chat</b><span>BYOK vault, SSE streaming, rate limiting</span></div>
+      <div class="node"><b>google-calendar-*</b><span>OAuth, incremental sync, todo push, webhook &amp; channel renewal (9 functions)</span></div>
+      <div class="node accent"><b>agent-key · agent-cloud-chat · agent-models · agent-usage</b><span>BYOK vault, SSE streaming, rate limiting, model catalog &amp; usage</span></div>
+      <div class="node"><b>account · preferences · calendars · apple-auth-token-exchange</b><span>Account deletion, preferences, calendar list, Apple sign-in token exchange</span></div>
     </div>
 
     <div class="flow"><span class="rule"></span>SQL · RLS · Vault RPC<span class="rule"></span></div>
@@ -1180,7 +1182,7 @@
     <div class="tier">
       <div class="node"><b>PostgreSQL</b><span>Owner RLS, optimistic version, pg_cron</span></div>
       <div class="node"><b>Supabase Vault</b><span>Refresh tokens · API keys, service-role only</span></div>
-      <div class="node ext"><b>Google Calendar API</b><span>Read-only mirror, external</span></div>
+      <div class="node ext"><b>Google Calendar API</b><span>Event mirror + todo push, external</span></div>
       <div class="node ext"><b>OpenRouter</b><span>Called with the user's BYOK key, external</span></div>
     </div>
 
@@ -1556,7 +1558,7 @@
       <div class="status-chips">
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Schedule CRUD · reschedule · recurrence · search</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Offline outbox · incremental sync</span>
-        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar read-only mirror</span>
+        <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Calendar mirror + todo push</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>On-device + cloud BYOK agent</span>
         <span class="status-chip done"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2 2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google · GitHub sign-in</span>
       </div>
